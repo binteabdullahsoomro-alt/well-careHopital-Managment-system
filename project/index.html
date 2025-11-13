@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>🏥 WellCare HMS Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #007bff;
+      --secondary: #00a896;
+      --danger: #e11d48;
+      --bg: #f7faff;
+      --white: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #005ec7;
+      padding: 12px 0;
+      gap: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 25px;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    nav button:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    nav button.active {
+      background: var(--white);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    section {
+      display: none;
+      padding: 40px 8%;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+    }
+
+    form {
+      background: var(--white);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+      display: grid;
+      gap: 10px;
+    }
+
+    input, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    button {
+      background: var(--primary);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #005ec7;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    th {
+      background: #e9f2ff;
+      color: #333;
+      padding: 12px;
+      text-align: left;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    tr:hover {
+      background: #f9fbff;
+    }
+
+    td input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+    }
+
+    .actions button {
+      margin-right: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .actions .save {
+      background: var(--secondary);
+    }
+
+    .actions .del {
+      background: var(--danger);
+    }
+
+    .actions button:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+  <header>🏥 WellCare Hospital Management Dashboard</header>
+
+  <nav>
+    <button class="tab active" data-target="appointments"><i class="fa-solid fa-calendar-check"></i> Appointments</button>
+    <button class="tab" data-target="doctors"><i class="fa-solid fa-user-md"></i> Doctors</button>
+    <button class="tab" data-target="patients"><i class="fa-solid fa-hospital-user"></i> Patients</button>
+  </nav>
+
+  <!-- APPOINTMENTS -->
+  <section id="appointments" class="active">
+    <h2><i class="fa-solid fa-plus-circle"></i> Add Appointment</h2>
+    <form id="apptForm">
+      <input id="name" placeholder="Patient Name" required>
+      <input id="phone" placeholder="Phone" required>
+      <select id="dept">
+        <option>General Medicine</option>
+        <option>Cardiology</option>
+        <option>Pediatrics</option>
+        <option>Orthopedics</option>
+      </select>
+      <input id="date" type="date">
+      <button type="submit"><i class="fa-solid fa-calendar-plus"></i> Add Appointment</button>
+    </form>
+
+    <h2><i class="fa-solid fa-list"></i> Appointments List</h2>
+    <table id="apptTable">
+      <thead><tr><th>Name</th><th>Phone</th><th>Department</th><th>Date</th><th>Actions</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- DOCTORS -->
+  <section id="doctors">
+    <h2><i class="fa-solid fa-user-plus"></i> Add Doctor</h2>
+    <form id="docForm">
+      <input id="docName" placeholder="Doctor Name" required>
+      <input id="docSpec" placeholder="Specialty" required>
+      <button type="submit"><i class="fa-solid fa-user-md"></i> Add Doctor</button>
+    </form>
+
+    <h2><i class="fa-solid fa-stethoscope"></i> Doctors List</h2>
+    <table id="docTable">
+      <thead><tr><th>Name</th><th>Specialty</th><th>Actions</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- PATIENTS -->
+  <section id="patients">
+    <h2><i class="fa-solid fa-user-plus"></i> Add Patient</h2>
+    <form id="patForm">
+      <input id="patName" placeholder="Patient Name" required>
+      <input id="patPhone" placeholder="Phone">
+      <input id="patAge" type="number" placeholder="Age">
+      <button type="submit"><i class="fa-solid fa-user-plus"></i> Add Patient</button>
+    </form>
+
+    <h2><i class="fa-solid fa-users"></i> Patients List</h2>
+    <table id="patTable">
+      <thead><tr><th>Name</th><th>Phone</th><th>Age</th><th>Actions</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script>
+    const API = 'http://localhost:5000/api';
+
+    // 🔹 Tab Navigation
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+
+    /* ======================
+       Appointments CRUD
+    ====================== */
+    async function loadAppointments() {
+      const res = await fetch(`${API}/appointments`);
+      const data = await res.json();
+      document.querySelector('#apptTable tbody').innerHTML = data.map(a => `
+        <tr>
+          <td><input value="${a.patient_name}" data-id="${a.id}" data-field="patient_name"></td>
+          <td><input value="${a.phone}" data-id="${a.id}" data-field="phone"></td>
+          <td><input value="${a.department}" data-id="${a.id}" data-field="department"></td>
+          <td><input type="date" value="${a.date || ''}" data-id="${a.id}" data-field="date"></td>
+          <td class="actions">
+            <button class="save" onclick="updateAppt(${a.id})"><i class="fa-solid fa-floppy-disk"></i></button>
+            <button class="del" onclick="deleteAppt(${a.id})"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>`).join('');
+    }
+
+    document.getElementById('apptForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const patient_name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const department = document.getElementById('dept').value;
+      const date = document.getElementById('date').value;
+      await fetch(`${API}/appointments`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ patient_name, phone, department, date })
+      });
+      e.target.reset();
+      loadAppointments();
+    });
+
+    async function updateAppt(id) {
+      const inputs = document.querySelectorAll(`[data-id="${id}"]`);
+      const data = {};
+      inputs.forEach(i => data[i.dataset.field] = i.value);
+      await fetch(`${API}/appointments/${id}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) });
+      loadAppointments();
+    }
+    async function deleteAppt(id) { await fetch(`${API}/appointments/${id}`, { method: 'DELETE' }); loadAppointments(); }
+
+    /* ======================
+       Doctors CRUD
+    ====================== */
+    async function loadDoctors() {
+      const res = await fetch(`${API}/doctors`);
+      const data = await res.json();
+      document.querySelector('#docTable tbody').innerHTML = data.map(d => `
+        <tr>
+          <td><input value="${d.name}" data-id="${d.id}" data-field="name"></td>
+          <td><input value="${d.specialty}" data-id="${d.id}" data-field="specialty"></td>
+          <td class="actions">
+            <button class="save" onclick="updateDoctor(${d.id})"><i class="fa-solid fa-floppy-disk"></i></button>
+            <button class="del" onclick="deleteDoctor(${d.id})"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>`).join('');
+    }
+
+    document.getElementById('docForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('docName').value;
+      const specialty = document.getElementById('docSpec').value;
+      await fetch(`${API}/doctors`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ name, specialty }) });
+      e.target.reset();
+      loadDoctors();
+    });
+
+    async function updateDoctor(id) {
+      const inputs = document.querySelectorAll(`#docTable [data-id="${id}"]`);
+      const data = {};
+      inputs.forEach(i => data[i.dataset.field] = i.value);
+      await fetch(`${API}/doctors/${id}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) });
+      loadDoctors();
+    }
+
+    async function deleteDoctor(id) { await fetch(`${API}/doctors/${id}`, { method: 'DELETE' }); loadDoctors(); }
+
+    /* ======================
+       Patients CRUD
+    ====================== */
+    async function loadPatients() {
+      const res = await fetch(`${API}/patients`);
+      const data = await res.json();
+      document.querySelector('#patTable tbody').innerHTML = data.map(p => `
+        <tr>
+          <td><input value="${p.name}" data-id="${p.id}" data-field="name"></td>
+          <td><input value="${p.phone || ''}" data-id="${p.id}" data-field="phone"></td>
+          <td><input value="${p.age || ''}" data-id="${p.id}" data-field="age" type="number"></td>
+          <td class="actions">
+            <button class="save" onclick="updatePatient(${p.id})"><i class="fa-solid fa-floppy-disk"></i></button>
+            <button class="del" onclick="deletePatient(${p.id})"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>`).join('');
+    }
+
+    document.getElementById('patForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('patName').value;
+      const phone = document.getElementById('patPhone').value;
+      const age = document.getElementById('patAge').value;
+      await fetch(`${API}/patients`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ name, phone, age }) });
+      e.target.reset();
+      loadPatients();
+    });
+
+    async function updatePatient(id) {
+      const inputs = document.querySelectorAll(`#patTable [data-id="${id}"]`);
+      const data = {};
+      inputs.forEach(i => data[i.dataset.field] = i.value);
+      await fetch(`${API}/patients/${id}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) });
+      loadPatients();
+    }
+
+    async function deletePatient(id) { await fetch(`${API}/patients/${id}`, { method: 'DELETE' }); loadPatients(); }
+
+    // Load all data on start
+    loadAppointments();
+    loadDoctors();
+    loadPatients();
+  </script>
+</body>
+</html>
